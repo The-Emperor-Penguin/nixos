@@ -80,7 +80,7 @@
     description = "Josiah Snyder";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
-      keepassxc
+      vintagestory
     ];
   };
 
@@ -149,6 +149,7 @@
   environment.systemPackages = with pkgs; [
     git
     playerctl
+    keepassxc
     mpv
     hyprpaper
     calibre

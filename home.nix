@@ -81,6 +81,7 @@
 
     vesktop = {
       enable = true;
+      package = pkgs-unstable.vesktop;
     };
 
     vscode = {

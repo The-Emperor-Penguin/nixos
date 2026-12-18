@@ -125,6 +125,7 @@
   };
   catppuccin = {
     enable = true;
+    autoEnable = true;
     flavor = "mocha";
     accent = "sky";
     vscode = {

@@ -103,7 +103,7 @@
   services.xserver.enable = true;
   programs.hyprland.enable = true;
 
-  programs.regreet = {
+  services.displayManager.regreet = {
     enable = true;
     settings = {
       skip_selection = true;
@@ -140,7 +140,7 @@
 
           -- Wrap in bash to wait for regreet to close before triggering exit
           hl.on("hyprland.start", function()
-            hl.exec_cmd("${pkgs.bash}/bin/bash -c '${pkgs.greetd.regreet}/bin/regreet; ${pkgs.hyprland}/bin/hyprctl dispatch exit'")
+            hl.exec_cmd("${pkgs.bash}/bin/bash -c '${pkgs.regreet}/bin/regreet; ${pkgs.hyprland}/bin/hyprctl dispatch exit'")
           end)
           ''}";
         user = "greeter";

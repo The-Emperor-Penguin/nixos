@@ -148,7 +148,6 @@
             (lib.generators.mkLuaInline "hl.dsp.window.drag()")
             {
               mouse = true;
-              drag = true;
             }
           ];
         }

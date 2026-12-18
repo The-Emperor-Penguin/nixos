@@ -1,9 +1,9 @@
 {
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    catppuccin.url = "github:catppuccin/nix/release-26.11";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
   };
   outputs = { self, nixpkgs, home-manager, catppuccin, nixpkgs-unstable, ... }@inputs: 
     let

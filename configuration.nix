@@ -17,6 +17,8 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  services.bootvine.enable = true;
+
   boot.zswap = {
     enable = true;
     compressor = "zstd";
@@ -93,6 +95,13 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
+  programs.nh = {
+    enable = true;
+    clean.enable = true;
+    clean.extraArgs = "--keep-since 4d --keep 3";
+    flake = "/etc/nixos/";
+  };
 
   programs.nano.enable = false;
   programs.neovim = {

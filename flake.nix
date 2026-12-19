@@ -4,8 +4,12 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     catppuccin.url = "github:catppuccin/nix/release-26.11";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
-  outputs = { self, nixpkgs, home-manager, catppuccin, nixpkgs-unstable, ... }@inputs: 
+  outputs = { self, nixpkgs, home-manager, catppuccin, nixpkgs-unstable, bootvine, ... }@inputs: 
     let
       system = "x86_64-linux";
       
@@ -22,6 +26,7 @@
             inherit inputs pkgs-unstable;
           };
           modules = [
+	    bootvine.nixosModules.default
             ./hardware-configuration.nix
             ./configuration.nix
             home-manager.nixosModules.home-manager
